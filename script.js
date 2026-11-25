@@ -47,36 +47,46 @@
   // Initialize
   function init() {
     loadTheme();
-    loadHistory();
-    attachEventListeners();
-    updateDisplay();
+    if (themeToggle) {
+      themeToggle.addEventListener('click', toggleTheme);
+    }
+    if (keypad && currentDisplay) {
+      loadHistory();
+      attachCalculatorEventListeners();
+      updateDisplay();
+    }
   }
 
   // Event Listeners
-  function attachEventListeners() {
+  function attachCalculatorEventListeners() {
     // Keypad clicks
     keypad.addEventListener('click', handleKeyClick);
 
     // Keyboard support
     window.addEventListener('keydown', handleKeyboardInput);
 
-    // Theme toggle
-    themeToggle.addEventListener('click', toggleTheme);
-
     // History drawer toggle
-    historyToggle.addEventListener('click', toggleHistoryDrawer);
+    if (historyToggle && historyDrawer) {
+      historyToggle.addEventListener('click', toggleHistoryDrawer);
+    }
 
     // Clear history
-    clearHistoryBtn.addEventListener('click', clearHistory);
+    if (clearHistoryBtn) {
+      clearHistoryBtn.addEventListener('click', clearHistory);
+    }
 
     // Copy result
-    copyBtn.addEventListener('click', copyCurrentResult);
+    if (copyBtn) {
+      copyBtn.addEventListener('click', copyCurrentResult);
+    }
 
     // Close drawer when clicking outside container or pressing Escape
     document.addEventListener('click', (e) => {
       if (
+        historyDrawer &&
         historyDrawer.classList.contains('is-open') &&
         !historyDrawer.contains(e.target) &&
+        historyToggle &&
         !historyToggle.contains(e.target)
       ) {
         closeHistoryDrawer();

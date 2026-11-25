@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — CalcCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark" class="page-about">
+
+  <!-- Top Navigation -->
+  <nav class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">CalcCraft</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="calculator.html" class="nav-link">Calculator</a>
+        <a href="about.html" class="nav-link active" aria-current="page">About</a>
+      </div>
+
+      <button id="themeToggle" class="icon-btn theme-nav-btn" aria-label="Toggle dark/light theme" title="Toggle theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- About Main Content -->
+  <main class="about-main">
+    <div class="about-container">
+      
+      <!-- Header -->
+      <section class="about-header">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Project Overview</span>
+        </div>
+        <h1 class="about-title">Design Philosophy & Architecture</h1>
+        <p class="about-lead">
+          CalcCraft is designed as a masterclass in modern minimalist web design — combining pure vanilla web technologies with delightful micro-animations and zero bloat.
+        </p>
+      </section>
+
+      <!-- Section: The Goal -->
+      <section class="about-card">
+        <h2 class="card-section-title">
+          <span class="title-icon">💡</span>
+          <span>Why CalcCraft?</span>
+        </h2>
+        <p class="card-section-p">
+          Most online calculators suffer from two extremes: they are either visually dull, static utilities that feel like desktop apps from 1995, or overly complex widgets burdened with heavy dependencies and ads.
+        </p>
+        <p class="card-section-p">
+          CalcCraft was created to deliver a **tactile, distraction-free calculation experience**:
+        </p>
+        <ul class="about-checklist">
+          <li><strong>Instant feedback:</strong> Every keypress feels physically satisfying with spring-loaded compression.</li>
+          <li><strong>Clarity first:</strong> Clean visual hierarchy with frosted glass depth that adapts smoothly to dark and light settings.</li>
+          <li><strong>Keyboard power:</strong> Designed so your hands never need to leave the physical keyboard.</li>
+        </ul>
+      </section>
+
+      <!-- Section: Animations Breakdown -->
+      <section class="about-card">
+        <h2 class="card-section-title">
+          <span class="title-icon">✨</span>
+          <span>The Micro-Animation System</span>
+        </h2>
+        <p class="card-section-p">
+          Every transition has been engineered using GPU-accelerated CSS transforms and spring-cubic-beziers:
+        </p>
+
+        <div class="anim-breakdown-grid">
+          <div class="anim-box">
+            <span class="anim-tag">Elastic Press</span>
+            <h3>Tactile Button Depth</h3>
+            <p>Buttons compress to 91% scale on click or keyboard press, then bounce back using an elastic spring curve.</p>
+          </div>
+          <div class="anim-box">
+            <span class="anim-tag">Number Pop</span>
+            <h3>Digit Entry Motion</h3>
+            <p>Each newly keyed number enters with a subtle scale pop, providing clear visual confirmation of inputs.</p>
+          </div>
+          <div class="anim-box">
+            <span class="anim-tag">Result Pulse</span>
+            <h3>Calculation Flash</h3>
+            <p>When solving an equation, the result line pulses with a brief luminosity glow to mark final evaluation.</p>
+          </div>
+          <div class="anim-box">
+            <span class="anim-tag">Slide Drawer</span>
+            <h3>History Overlay</h3>
+            <p>The calculation drawer slides smoothly over the screen with background blur, preserving focus.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Keyboard Shortcuts Table -->
+      <section class="about-card">
+        <h2 class="card-section-title">
+          <span class="title-icon">⌨️</span>
+          <span>Keyboard Shortcuts Reference</span>
+        </h2>
+        <p class="card-section-p">
+          You can operate the entire calculator without touching your mouse:
+        </p>
+
+        <div class="shortcuts-table">
+          <div class="shortcut-row">
+            <span class="key-badge">0 &ndash; 9</span>
+            <span class="shortcut-desc">Input numeric digits</span>
+          </div>
+          <div class="shortcut-row">
+            <span class="key-badge">+ &ndash; * /</span>
+            <span class="shortcut-desc">Add, subtract, multiply, or divide</span>
+          </div>
+          <div class="shortcut-row">
+            <span class="key-badge">Enter</span> or <span class="key-badge">=</span>
+            <span class="shortcut-desc">Compute and display result</span>
+          </div>
+          <div class="shortcut-row">
+            <span class="key-badge">Backspace</span>
+            <span class="shortcut-desc">Delete last typed character</span>
+          </div>
+          <div class="shortcut-row">
+            <span class="key-badge">Esc</span> or <span class="key-badge">C</span>
+            <span class="shortcut-desc">Clear current / all input (AC)</span>
+          </div>
+          <div class="shortcut-row">
+            <span class="key-badge">%</span>
+            <span class="shortcut-desc">Calculate percentage of operand</span>
+          </div>
+          <div class="shortcut-row">
+            <span class="key-badge">.</span> or <span class="key-badge">,</span>
+            <span class="shortcut-desc">Add decimal point</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Tech Stack -->
+      <section class="about-card">
+        <h2 class="card-section-title">
+          <span class="title-icon">🛠️</span>
+          <span>Technical Stack</span>
+        </h2>
+        <div class="tech-pills-container">
+          <div class="tech-pill">
+            <strong>HTML5</strong>
+            <span>Semantic & ARIA Accessible</span>
+          </div>
+          <div class="tech-pill">
+            <strong>Modern CSS3</strong>
+            <span>Custom Variables & Keyframe Animations</span>
+          </div>
+          <div class="tech-pill">
+            <strong>Vanilla JS (ES6+)</strong>
+            <span>Zero dependencies & Float Precision Math</span>
+          </div>
+          <div class="tech-pill">
+            <strong>LocalStorage</strong>
+            <span>Persistent history & Theme preference</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="bottom-cta-section">
+        <div class="bottom-cta-card">
+          <h2>Ready to try it?</h2>
+          <p>Experience the smooth animations and keyboard controls directly.</p>
+          <a href="calculator.html" class="btn btn-primary">
+            <span>Open Calculator</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-icon">✦</span>
+        <span>CalcCraft</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="about.html">About</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 CalcCraft. Simple, elegant, and distraction-free.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

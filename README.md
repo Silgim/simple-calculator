@@ -1,38 +1,40 @@
-# Minimalist Animated Calculator
+# CalcCraft — Minimalist Animated Calculator Web App
 
-A simple, beautifully designed calculator web application with subtle, satisfying animations, keyboard shortcuts, calculation history, and dark/light mode themes.
+A modern, distraction-free web calculator and multi-page web application featuring fluid micro-animations, keyboard shortcuts, calculation history, and dark/light themes.
 
-## ✨ Features
+---
 
-- **Clean & Minimalist Design**: Premium aesthetics with frosted glass backdrop blur, soft shadows, balanced typography, and responsive layout.
-- **Simple & Smooth Animations**:
-  - Tactile button press depth (`scale(0.91)`) with bouncy spring return.
-  - Number input pop animation (`num-pop`).
-  - Calculation result pulse flash (`result-calculated`).
-  - Active operator persistent luminous badge.
-  - Smooth slide-down history drawer with fade-in items.
-  - Toast confirmation notifications.
-  - Seamless dark/light mode transition.
-- **Full Keyboard Support**:
-  - `0` - `9`: Number input
-  - `.` or `,`: Decimal point
-  - `+`, `-`, `*`, `/`: Operators
-  - `Enter` or `=`: Calculate
-  - `Backspace`: Delete single character
-  - `Escape` or `C`: Clear / All Clear
-  - `%`: Percent calculation
-- **Smart Math Logic**:
-  - Prevents floating-point quirks (e.g. `0.1 + 0.2 = 0.3`).
-  - Division by zero error handling.
-  - Dynamic font auto-scaling for long numbers.
-  - Number formatting with comma grouping.
-- **Productivity Extras**:
-  - Calculation History (saves past calculations in local storage, click any to restore).
-  - One-click copy result to clipboard.
-  - Dark and Light theme toggle.
+## 🌐 Pages & Structure
+
+- **[index.html](file:///c:/Users/manoj/Documents/Antigravity%20Projects%20Folder/index.html)**: **Home Page** — Welcome hero section, live interactive preview showcase, feature breakdown, and quick navigation.
+- **[calculator.html](file:///c:/Users/manoj/Documents/Antigravity%20Projects%20Folder/calculator.html)**: **Calculator Page** — The full, dedicated calculator app with tactile animations, calculation history drawer, and keyboard support.
+- **[about.html](file:///c:/Users/manoj/Documents/Antigravity%20Projects%20Folder/about.html)**: **About Page** — Project philosophy, animation mechanics breakdown, keyboard shortcuts reference table, and technical stack details.
+- **[style.css](file:///c:/Users/manoj/Documents/Antigravity%20Projects%20Folder/style.css)**: Shared responsive design system, CSS variables, glassmorphism, and keyframe animations.
+- **[script.js](file:///c:/Users/manoj/Documents/Antigravity%20Projects%20Folder/script.js)**: Calculator math engine, precision formatting, local storage history, and cross-page theme management.
+
+---
+
+## ✨ Key Features
+
+- **Multi-Page Navigation**: Clean sticky navigation bar with active state pills and theme switcher across all pages.
+- **Micro-Animations**:
+  - Tactile spring-compression button feedback (`scale(0.91)`).
+  - Number pop animation on keystrokes.
+  - Calculation pulse flash on equals (`=`).
+  - Slide-down calculation history drawer.
+- **Keyboard-First Controls**:
+  - `0 - 9`: Digits
+  - `+ - * /`: Basic math operators
+  - `Enter` or `=`: Compute result
+  - `Backspace`: Delete last digit
+  - `Escape` or `C`: Clear / All-Clear
+  - `%`: Percentage calculation
+  - `.`: Decimal point
+- **Adaptive Themes**: Dark mode and Light mode with instant persistence in `localStorage`.
+- **Zero Dependencies**: Pure HTML5, CSS3, and modern vanilla JavaScript.
+
+---
 
 ## 🚀 How to Run
 
-Simply open `index.html` in any modern web browser:
-- Double-click `index.html` in your file explorer, or
-- Serve it using any local static file server (e.g. `npx serve .` or Python's `python -m http.server`).
+Double-click **[index.html](file:///c:/Users/manoj/Documents/Antigravity%20Projects%20Folder/index.html)** in your file explorer to open the Home page in any web browser.

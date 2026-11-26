@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNova — Merchant Admin Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link" title="Open Storefront">
+          <span class="brand-badge">MERCHANT</span>
+          <div class="brand-title-wrap">
+            <span class="logo-mark">✦</span>
+            <span class="brand-name">ShopNova</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MANAGEMENT</div>
+        <button class="nav-item active" data-tab="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Dashboard Overview</span>
+        </button>
+
+        <button class="nav-item" data-tab="orders">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Orders & Fulfillment</span>
+          <span class="nav-badge" id="navOrdersBadge">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="products">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span>Product Inventory</span>
+          <span class="nav-badge" id="navProductsBadge">8</span>
+        </button>
+
+        <button class="nav-item" data-tab="analytics">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Sales Analytics</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top: 1.5rem;">QUICK ACCESS</div>
+        <a href="index.html" class="nav-item store-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Customer Storefront &rarr;</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Admin Profile -->
+      <div class="sidebar-footer">
+        <div class="admin-user-card">
+          <div class="admin-avatar">SC</div>
+          <div class="admin-info">
+            <strong>Sarah Connor</strong>
+            <span>Store Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      <!-- Top Action Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <span class="system-time" id="systemDateDisplay">Live Sync Active</span>
+        </div>
+
+        <div class="top-bar-actions">
+          <button id="headerAddProductBtn" class="btn btn-primary">
+            <span>+ Add Product</span>
+          </button>
+          <a href="index.html" class="btn btn-secondary">
+            <span>View Storefront</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- VIEW 1: OVERVIEW PANEL -->
+      <section id="panelOverview" class="tab-panel active">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Gross Revenue</span>
+              <span class="kpi-trend positive">+14.2%</span>
+            </div>
+            <h2 class="kpi-val" id="kpiRevenueVal">$0.00</h2>
+            <span class="kpi-sub">Across all confirmed customer orders</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Total Orders</span>
+              <span class="kpi-trend neutral" id="kpiOrdersRate">100% fulfilled</span>
+            </div>
+            <h2 class="kpi-val" id="kpiOrdersVal">0</h2>
+            <span class="kpi-sub" id="kpiPendingSub">0 awaiting delivery</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Active Products</span>
+              <span class="kpi-trend positive">Catalog Live</span>
+            </div>
+            <h2 class="kpi-val" id="kpiProductsVal">8</h2>
+            <span class="kpi-sub">Available across 5 categories</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Inventory Alerts</span>
+              <span class="kpi-trend warning" id="kpiLowStockVal">0 Low Stock</span>
+            </div>
+            <h2 class="kpi-val" id="kpiStockHealth">Healthy</h2>
+            <span class="kpi-sub">Items with ≤ 5 units in stock</span>
+          </div>
+        </div>
+
+        <!-- Middle Grid: Category Revenue & Quick Actions -->
+        <div class="dashboard-mid-grid">
+          <!-- Category Sales Breakdown -->
+          <div class="card visual-breakdown-card">
+            <div class="card-header">
+              <h3>Revenue Distribution by Category</h3>
+              <span class="card-hint">Based on items sold</span>
+            </div>
+            <div class="category-bars" id="categoryBarsContainer">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Quick Merchant Actions -->
+          <div class="card quick-actions-card">
+            <div class="card-header">
+              <h3>Merchant Quick Actions</h3>
+            </div>
+            <div class="quick-action-list">
+              <button class="qa-item" id="qaAddProduct">
+                <span class="qa-icon">🏷️</span>
+                <div class="qa-text">
+                  <strong>Create New Product</strong>
+                  <span>Add item to live customer catalog</span>
+                </div>
+              </button>
+              <button class="qa-item" id="qaViewOrders">
+                <span class="qa-icon">📦</span>
+                <div class="qa-text">
+                  <strong>Fulfill Recent Orders</strong>
+                  <span>Update shipping & tracking milestones</span>
+                </div>
+              </button>
+              <a href="index.html" class="qa-item">
+                <span class="qa-icon">🛒</span>
+                <div class="qa-text">
+                  <strong>Test Customer Checkout</strong>
+                  <span>Open storefront in live testing mode</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Table Preview -->
+        <div class="card table-card">
+          <div class="card-header flex-between">
+            <div>
+              <h3>Recent Customer Orders</h3>
+              <span class="card-hint">Latest transactions requiring fulfillment</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="viewAllOrdersBtn">View All Orders &rarr;</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Fulfillment Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="overviewOrdersTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ORDERS MANAGEMENT -->
+      <section id="panelOrders" class="tab-panel">
+        <div class="card table-card">
+          <div class="card-header filter-header">
+            <!-- Filter Tabs -->
+            <div class="order-filter-pills" id="orderFilterPills">
+              <button class="filter-pill active" data-status="all">All Orders (<span id="countAllOrders">0</span>)</button>
+              <button class="filter-pill" data-status="Confirmed">Confirmed</button>
+              <button class="filter-pill" data-status="Processing">Processing</button>
+              <button class="filter-pill" data-status="Shipped">Shipped</button>
+              <button class="filter-pill" data-status="Delivered">Delivered</button>
+            </div>
+
+            <!-- Search box -->
+            <div class="table-search-box">
+              <input type="text" id="orderSearchInput" placeholder="Search by customer or order #...">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer Info</th>
+                  <th>Date</th>
+                  <th>Items Ordered</th>
+                  <th>Total</th>
+                  <th>Payment Method</th>
+                  <th>Live Tracking Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fullOrdersTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PRODUCT INVENTORY -->
+      <section id="panelProducts" class="tab-panel">
+        <div class="card table-card">
+          <div class="card-header flex-between flex-wrap gap-1">
+            <div class="flex-align-center gap-1">
+              <div class="table-search-box">
+                <input type="text" id="productSearchInput" placeholder="Search products by title or tag...">
+              </div>
+              <select id="prodCategoryFilter" class="select-dropdown">
+                <option value="all">All Categories</option>
+                <option value="Audio">Audio</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Home & Office">Home & Office</option>
+                <option value="Footwear">Footwear</option>
+              </select>
+            </div>
+            <button id="openAddProdBtn" class="btn btn-primary">+ Add New Product</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Price ($)</th>
+                  <th>Inventory Stock</th>
+                  <th>Stock Health</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fullProductsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ANALYTICS -->
+      <section id="panelAnalytics" class="tab-panel">
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Payment Methods Breakdown</h3>
+            </div>
+            <div id="paymentBreakdownList" class="analytics-stat-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Top Selling Products</h3>
+            </div>
+            <div id="topProductsList" class="analytics-stat-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       Add / Edit Product Modal
+       ========================================================================== -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalProductTitle">Add New Product</h2>
+        <button class="modal-close" id="closeProductModalBtn">✕</button>
+      </div>
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="formProductId">
+
+        <div class="form-group">
+          <label for="formProdName">Product Title *</label>
+          <input type="text" id="formProdName" placeholder="e.g. Wireless Noise-Cancelling Headphones" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="formProdCategory">Category *</label>
+            <select id="formProdCategory" required>
+              <option value="Audio">Audio</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Home & Office">Home & Office</option>
+              <option value="Footwear">Footwear</option>
+            </select>
+          </div>
+          <div class="form-group flex-1">
+            <label for="formProdPrice">Price ($) *</label>
+            <input type="number" step="0.01" min="0" id="formProdPrice" placeholder="129.99" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="formProdStock">Initial Stock Quantity *</label>
+            <input type="number" min="0" id="formProdStock" placeholder="25" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="formProdTag">Tag / Badge</label>
+            <input type="text" id="formProdTag" placeholder="e.g. Best Seller">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formProdImage">Image URL *</label>
+          <input type="url" id="formProdImage" placeholder="https://images.unsplash.com/..." required>
+          <div class="image-preview-box" id="imgPreviewBox">
+            <img id="formImgPreview" src="" alt="Preview" style="display:none;">
+            <span id="imgPreviewText">Enter valid image URL to preview</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formProdDesc">Product Description *</label>
+          <textarea id="formProdDesc" rows="3" placeholder="Key specifications, materials, and highlights..." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelProductBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Catalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Order Details / Invoice Modal
+       ========================================================================== -->
+  <div id="orderDetailModal" class="modal-backdrop">
+    <div class="modal-card order-detail-card">
+      <div class="modal-header">
+        <div>
+          <span class="text-muted" style="font-size:0.75rem; text-transform:uppercase; font-weight:700;">Customer Invoice</span>
+          <h2 id="invoiceOrderTitle">#ORD-00000</h2>
+        </div>
+        <button class="modal-close" id="closeOrderModalBtn">✕</button>
+      </div>
+
+      <div class="modal-body" id="invoiceBody">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="closeOrderModalBtn2">Close</button>
+        <button type="button" class="btn btn-primary" id="openLiveTrackBtn">Open Live Tracking Stepper &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="adminToastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="products.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
